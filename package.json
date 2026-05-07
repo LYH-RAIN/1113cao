@@ -10,6 +10,8 @@
     "build": "vite build --config client/vite.config.js",
     "start": "node server/index.js",
     "start:env": "node --env-file=.env server/index.js",
+    "start:dingtalk": "node server/dingtalk-bot.js",
+    "start:dingtalk:env": "node --env-file=.env server/dingtalk-bot.js",
     "start:bg": "node scripts/start-server.mjs",
     "asr:start": "node scripts/start-asr.mjs",
     "postinstall": "node scripts/patch-codex-sdk.mjs",
@@ -18,6 +20,7 @@
   "dependencies": {
     "@openai/codex-sdk": "^0.101.0",
     "@vitejs/plugin-react": "^4.6.0",
+    "dingtalk-stream": "^2.1.6-beta.1",
     "lucide-react": "^0.515.0",
     "opencc-js": "^1.0.5",
     "react": "^18.2.0",

@@ -183,9 +183,51 @@ http://127.0.0.1:8000/v1/audio/transcriptions
 - `npm run build`：构建 PWA 到 `client/dist`
 - `npm start`：启动 API、WebSocket 和构建后的 PWA
 - `npm run start:env`：读取 `.env` 后启动
+- `npm run start:dingtalk:env`：读取 `.env` 后启动钉钉 Stream 机器人桥
 - `npm run start:bg`：后台启动服务，日志写入 `.codexmobile`
 - `npm run asr:start`：构建并启动本地 SenseVoice ASR Docker 容器
 - `npm run smoke`：检查本机 `/api/status`
+
+## 钉钉 Stream 机器人桥
+
+CodexMobile 可以作为钉钉 Stream 机器人运行。这个模式由本机 Node.js 服务主动连接钉钉开放平台，不需要把本机端口暴露到公网，也不需要额外内网穿透。
+
+准备步骤：
+
+1. 在钉钉开放平台创建企业内部应用。
+2. 添加并启用“机器人”能力。
+3. 机器人接收消息方式选择 Stream 模式。
+4. 在应用基础信息页复制 Client ID / Client Secret。
+5. 在 `.env` 中配置：
+
+```powershell
+DINGTALK_CLIENT_ID=dingxxx
+DINGTALK_CLIENT_SECRET=your-secret
+CODEXMOBILE_DINGTALK_PROJECT_PATH=C:\path\to\your\codex\project
+CODEXMOBILE_DINGTALK_SESSION_SCOPE=user
+CODEXMOBILE_DINGTALK_GROUP_REQUIRE_MENTION=1
+CODEXMOBILE_DINGTALK_PERMISSION_MODE=default
+```
+
+启动：
+
+```powershell
+npm run start:dingtalk:env
+```
+
+机器人支持这些文本命令：
+
+- `/help`：查看命令
+- `/projects`：列出 Codex 项目
+- `/use <number|id|path>`：切换当前钉钉会话使用的项目
+- `/new`：为当前钉钉会话开始新的 Codex 线程
+
+安全建议：
+
+- 默认只使用 `workspace-write` 权限；钉钉桥不支持通过消息打开 `danger-full-access`。
+- 生产或企业环境建议配置 `CODEXMOBILE_DINGTALK_ALLOWED_STAFF_IDS` 白名单。
+- 不要把机器人加入不可信群聊；群聊默认仅响应 @ 机器人的消息。
+- 钉钉消息会触发本机 Codex 操作项目目录，建议只绑定经过确认的项目路径。
 
 ## 私有网络部署建议
 
